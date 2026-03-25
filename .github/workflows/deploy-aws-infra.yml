@@ -105,9 +105,9 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-region: ${{ env.AWS_REGION }}
-          aws-access-key-id: ${{ env.AWS_ACCESS_KEY_ID_SECRET }}
-          aws-secret-access-key: ${{ env.AWS_SECRET_ACCESS_KEY_SECRET }}
-          aws-session-token: ${{ env.AWS_SESSION_TOKEN_SECRET }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
 
       - name: Validate VPC template
         run: aws cloudformation validate-template --template-body file://vpc-stack.yml
@@ -144,9 +144,9 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-region: ${{ env.AWS_REGION }}
-          aws-access-key-id: ${{ env.AWS_ACCESS_KEY_ID_SECRET }}
-          aws-secret-access-key: ${{ env.AWS_SECRET_ACCESS_KEY_SECRET }}
-          aws-session-token: ${{ env.AWS_SESSION_TOKEN_SECRET }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
 
       - name: Deploy VPC stack
         id: deploy_vpc
@@ -190,9 +190,9 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-region: ${{ env.AWS_REGION }}
-          aws-access-key-id: ${{ env.AWS_ACCESS_KEY_ID_SECRET }}
-          aws-secret-access-key: ${{ env.AWS_SECRET_ACCESS_KEY_SECRET }}
-          aws-session-token: ${{ env.AWS_SESSION_TOKEN_SECRET }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
 
       - name: Deploy ALB stack
         id: deploy_alb
